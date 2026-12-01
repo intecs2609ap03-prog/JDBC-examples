@@ -43,8 +43,7 @@ public class PrepareStatement使用例 {
 			var query = "SELECT name, age, isMale FROM user";
 
 			try (var pstmt = conn.prepareStatement(query);
-				 var result = pstmt.executeQuery()) 
-			{ // 特にここがパターン1だと非常に読みずらくなる
+				 var result = pstmt.executeQuery()) {
 
 				while (result.next()) 
 				{
