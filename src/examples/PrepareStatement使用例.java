@@ -40,16 +40,20 @@ public class PrepareStatement使用例 {
 
 		// 以下のような
 		try (var conn = DriverManager.getConnection(connStr, user, password)) {
-			var query = "SELECT name, age, isMale FROM user";
+			
+			var query = """ 
+				SELECT name, age, isMale FROM user
+			""";
 
-			try (var pstmt = conn.prepareStatement(query);
-				 var result = pstmt.executeQuery()) {
+			try (var stmt = conn.prepareStatement(query);
+				 var result = stmt.executeQuery()) {
 
 				while (result.next()) 
 				{
 					var name = result.getString("name");
 					var age = result.getInt("age");
 					var isMale = result.getBoolean("isMale");
+					
 					System.out.println(
 						"name=" + name +
 						"|age=" + age +
