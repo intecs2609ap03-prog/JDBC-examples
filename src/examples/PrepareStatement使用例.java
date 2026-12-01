@@ -31,7 +31,7 @@ import java.sql.SQLException;
 	|  3 | 豊和 |  23 |      1 |
 	+----+------+-----+--------+
 -------------------------------------------------------------------*/
-public class Example1 {
+public class PrepareStatement使用例 {
 
 	public static void main(String[] args) {
 		var connStr = "jdbc:mysql://localhost:3306/example_db?serverTimezone=Asia/Tokyo&characterEncoding=UTF-8";
@@ -43,14 +43,14 @@ public class Example1 {
 			var query = "SELECT name, age, isMale FROM user";
 
 			try (var pstmt = conn.prepareStatement(query);
-				 var rs = pstmt.executeQuery()) 
+				 var result = pstmt.executeQuery()) 
 			{ // 特にここがパターン1だと非常に読みずらくなる
 
-				while (rs.next()) 
+				while (result.next()) 
 				{
-					var name = rs.getString("name");
-					var age = rs.getInt("age");
-					var isMale = rs.getBoolean("isMale");
+					var name = result.getString("name");
+					var age = result.getInt("age");
+					var isMale = result.getBoolean("isMale");
 					System.out.println(
 						"name=" + name +
 						"|age=" + age +
